@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rameshwaram & Dhanushkodi — Day Trip Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cinzel:wght@400;500;600&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D08A;
+    --gold-pale: #F5EDD0;
+    --deep: #1A1208;
+    --dark: #2A1F0E;
+    --cream: #FBF6EC;
+    --text: #3D2B0F;
+    --muted: #7A6448;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: var(--deep);
+    gap: 0;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(201,168,76,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 20% 80%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      linear-gradient(160deg, #0D0B07 0%, #1A1208 40%, #090e14 100%);
+  }
+
+  /* subtle sea-wave texture */
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 120% 40% at 50% 100%, rgba(30,80,140,0.18) 0%, transparent 60%);
+  }
+
+  .hero-ornament {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--gold));
+    opacity: 0.6;
+  }
+
+  .hero-ornament-bottom {
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to top, transparent, var(--gold));
+    opacity: 0.6;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+    padding-top: 64px;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  .hero-badge {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    opacity: 0.9;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.2rem, 6vw, 5rem);
+    color: #FAF0DC;
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 0.4rem;
+    text-shadow: 0 2px 40px rgba(201,168,76,0.25);
+  }
+
+  .hero-title span {
+    color: var(--gold);
+    display: block;
+    font-size: 0.55em;
+    letter-spacing: 0.12em;
+    font-weight: 300;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 1.6rem auto;
+  }
+
+  .hero-divider-line {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+  .hero-divider-line.rev {
+    background: linear-gradient(to left, transparent, var(--gold));
+  }
+  .hero-divider-diamond {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  .hero-subtitle {
+    color: rgba(250,240,220,0.65);
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    font-weight: 300;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: var(--gold-light);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: bob 2s ease-in-out infinite;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    width: 1px; height: 36px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  /* ===== ITINERARY TIMELINE STRIP ===== */
+  .timeline-strip {
+    background: var(--deep);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 1.2rem 2rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .timeline-strip::-webkit-scrollbar { display: none; }
+  .timeline-inner {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+    white-space: nowrap;
+  }
+  .tl-stop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0 1rem;
+  }
+  .tl-time {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .tl-dot {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .tl-label {
+    font-size: 0.68rem;
+    color: rgba(250,240,220,0.6);
+    text-align: center;
+    max-width: 70px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .tl-connector {
+    flex: 1;
+    min-width: 30px;
+    height: 1px;
+    background: linear-gradient(to right, rgba(201,168,76,0.5), rgba(201,168,76,0.2));
+  }
+
+  /* ===== NAV TABS ===== */
+  .tabs-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--deep);
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+
+  .tabs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  .tab-btn {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(250,240,220,0.5);
+    background: none;
+    border: none;
+    padding: 1rem 1.4rem;
+    cursor: pointer;
+    transition: color 0.3s, border-color 0.3s;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    position: relative;
+    top: 1px;
+  }
+
+  .tab-btn:hover { color: var(--gold-light); }
+  .tab-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ===== SECTIONS ===== */
+  .section {
+    display: none;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 4rem 2rem 6rem;
+    animation: fadeUp 0.5s ease both;
+  }
+  .section.active { display: block; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-eyebrow {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: var(--dark);
+    font-weight: 400;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    max-width: 540px;
+    margin: 0 auto;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+  }
+
+  /* ===== TEMPLE PLACE CARDS ===== */
+  .place-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid rgba(201,168,76,0.2);
+    margin-bottom: 2.5rem;
+    background: #fff;
+    transition: box-shadow 0.3s;
+    overflow: hidden;
+  }
+
+  .place-card:hover {
+    box-shadow: 0 12px 40px rgba(42,31,14,0.12);
+  }
+
+  .place-card.reverse { direction: rtl; }
+  .place-card.reverse > * { direction: ltr; }
+
+  .place-img-wrap {
+    position: relative;
+    overflow: hidden;
+    min-height: 320px;
+  }
+
+  .place-img-placeholder {
+    width: 100%;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    background: linear-gradient(135deg, var(--gold-pale), var(--gold-light));
+  }
+
+  .place-category-ribbon {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    background: var(--dark);
+    color: var(--gold);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    font-family: 'Raleway', sans-serif;
+  }
+
+  .place-body {
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .place-eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+
+  .place-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    color: var(--dark);
+    font-weight: 400;
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+  }
+
+  .place-distance {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+  }
+
+  .place-desc {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .place-funfact {
+    background: var(--gold-pale);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 0.8rem 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .place-funfact-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+  }
+
+  .place-funfact-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.97rem;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .place-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* ===== THINGS TO DO CHIPS ===== */
+  .todo-block {
+    margin: 0.8rem 0 1rem;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(135deg, #fdf8ee 0%, #f9f0d8 100%);
+    border: 1px solid rgba(201,168,76,0.25);
+  }
+  .todo-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .todo-list {
+    display: flex; flex-wrap: wrap; gap: 0.35rem;
+  }
+  .todo-tag {
+    font-size: 0.75rem;
+    color: var(--dark);
+    background: #fff;
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  /* ===== BEACH CARDS ===== */
+  .beach-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid rgba(100,180,220,0.3);
+    margin-bottom: 2.5rem;
+    background: linear-gradient(135deg, #0c1a2e 0%, #0d2240 100%);
+    color: rgba(220,240,255,0.85);
+    overflow: hidden;
+    transition: box-shadow 0.3s;
+  }
+  .beach-card:hover { box-shadow: 0 12px 40px rgba(0,80,160,0.3); }
+  .beach-card.reverse { direction: rtl; }
+  .beach-card.reverse > * { direction: ltr; }
+
+  .beach-img-wrap {
+    position: relative;
+    overflow: hidden;
+    min-height: 300px;
+  }
+  .beach-img-placeholder {
+    width: 100%;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    background: linear-gradient(135deg, #0c2a4a, #1a4870);
+  }
+  .beach-ribbon {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    background: rgba(0,0,0,0.6);
+    color: #A8D4E8;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    font-family: 'Raleway', sans-serif;
+    border: 1px solid rgba(100,180,220,0.3);
+  }
+  .beach-body {
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .beach-eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #A8D4E8;
+    margin-bottom: 0.6rem;
+  }
+  .beach-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    color: #d4eef8;
+    font-weight: 400;
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+  }
+  .beach-dist {
+    font-size: 0.75rem;
+    color: rgba(200,230,255,0.45);
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+  }
+  .beach-desc {
+    font-size: 0.9rem;
+    color: rgba(220,240,255,0.75);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+  .beach-tip {
+    background: rgba(100,180,220,0.1);
+    border: 1px solid rgba(100,180,220,0.25);
+    padding: 0.8rem 1rem;
+    margin-bottom: 1rem;
+  }
+  .beach-tip-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #A8D4E8;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+  }
+  .beach-tip-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.97rem;
+    font-style: italic;
+    color: rgba(220,240,255,0.8);
+    line-height: 1.5;
+  }
+  .beach-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.8rem;
+    color: rgba(200,230,255,0.5);
+  }
+
+  /* ===== FOOD CARDS ===== */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 2rem;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(42,31,14,0.14);
+  }
+
+  .card-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--gold);
+    color: #fff;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 1px;
+    z-index: 2;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 500;
+  }
+
+  .card-img-placeholder {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    background: linear-gradient(135deg, #F5EDD0 0%, #E8D08A 100%);
+  }
+
+  .card-body {
+    padding: 1.5rem;
+  }
+
+  .card-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.05rem;
+    color: var(--dark);
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+    flex-wrap: wrap;
+  }
+
+  .card-stars {
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  .card-tag {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid rgba(201,168,76,0.35);
+    padding: 0.15rem 0.5rem;
+    border-radius: 1px;
+  }
+
+  .card-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    line-height: 1.65;
+  }
+
+  .card-review {
+    background: var(--gold-pale);
+    border-left: 3px solid var(--gold);
+    padding: 0.7rem 0.9rem;
+    font-style: italic;
+    font-size: 0.97rem;
+    color: var(--text);
+    font-family: 'Cormorant Garamond', serif;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+
+  .card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .card-info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .cuisine-pills {
+    display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem;
+  }
+  .pill {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.65rem;
+    background: var(--gold-pale);
+    color: var(--muted);
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+  .price-range {
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .dishes-block {
+    margin: 0.8rem 0 1rem;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(135deg, #fdf8ee 0%, #f9f0d8 100%);
+    border: 1px solid rgba(201,168,76,0.25);
+  }
+  .dishes-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .dishes-list {
+    display: flex; flex-wrap: wrap; gap: 0.35rem;
+  }
+  .dish-tag {
+    font-size: 0.75rem;
+    color: var(--dark);
+    background: #fff;
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  /* ===== GAME CARD (for hidden gems / local tips) ===== */
+  .game-card {
+    background: var(--deep);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .game-card::before {
+    content: '';
+    position: absolute;
+    top: -40%; right: -20%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .game-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .game-icon { font-size: 3rem; line-height: 1; }
+  .game-card-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+  }
+  .game-card-sub {
+    font-size: 0.78rem;
+    color: rgba(250,240,220,0.45);
+    letter-spacing: 0.1em;
+  }
+  .games-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .game-item {
+    background: rgba(201,168,76,0.07);
+    border: 1px solid rgba(201,168,76,0.18);
+    padding: 0.7rem 1rem;
+    font-size: 0.82rem;
+    color: rgba(250,240,220,0.75);
+  }
+  .game-item-name {
+    font-weight: 500;
+    color: var(--gold-light);
+    margin-bottom: 0.15rem;
+    font-size: 0.85rem;
+  }
+  .game-item-price {
+    font-size: 0.72rem;
+    color: rgba(250,240,220,0.4);
+  }
+  .game-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .game-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .game-meta-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+  .game-meta-value {
+    font-size: 0.85rem;
+    color: rgba(250,240,220,0.7);
+  }
+
+  /* ===== CATEGORY HEADERS ===== */
+  .sub-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 3rem 0 2rem;
+  }
+  .sub-header-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(201,168,76,0.4), transparent);
+  }
+  .sub-header-line.rev {
+    background: linear-gradient(to left, rgba(201,168,76,0.4), transparent);
+  }
+  .sub-header-text {
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: var(--deep);
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  .footer-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+    font-style: italic;
+    margin-bottom: 0.5rem;
+  }
+  .footer-sub {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: rgba(250,240,220,0.3);
+    text-transform: uppercase;
+  }
+
+  /* ===== DHANUSHKODI DARK SECTION ===== */
+  .dhanus-intro {
+    background: linear-gradient(135deg, #0a0f1a 0%, #0d1520 100%);
+    border: 1px solid rgba(100,180,220,0.2);
+    padding: 2.5rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .dhanus-intro::before {
+    content: '';
+    position: absolute;
+    top: -30%; right: -10%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(30,120,200,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .dhanus-intro-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    color: #d4eef8;
+    margin-bottom: 1rem;
+  }
+  .dhanus-intro-text {
+    font-size: 0.92rem;
+    color: rgba(200,230,255,0.7);
+    line-height: 1.75;
+    max-width: 700px;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(-6px); }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 760px) {
+    .place-card, .beach-card { grid-template-columns: 1fr; }
+    .place-card.reverse, .beach-card.reverse { direction: ltr; }
+    .place-img-wrap, .beach-img-wrap { min-height: 220px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .tabs { justify-content: flex-start; }
+    .tab-btn { padding: 1rem 1rem; }
+    .timeline-inner { gap: 0; }
+  }
+
+  .stars { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-ornament-bottom"></div>
+
+  <div class="hero-content">
+    <p class="hero-badge">✦ Sacred Island of India ✦</p>
+    <h1 class="hero-title">
+      Rameshwaram
+      <span>& Dhanushkodi — A Complete Day Trip</span>
+    </h1>
+    <div class="hero-divider">
+      <span class="hero-divider-line"></span>
+      <span class="hero-divider-diamond"></span>
+      <span class="hero-divider-line rev"></span>
+    </div>
+    <p class="hero-subtitle">Where the Bay of Bengal meets the Indian Ocean — temples of legend, ghost towns of history, and the tastes of the sea, all in one sacred island.</p>
+  </div>
+
+  <div class="hero-scroll">Explore ↓</div>
+</section>
+
+<!-- SUGGESTED ITINERARY TIMELINE -->
+<div class="timeline-strip">
+  <div class="timeline-inner">
+    <div class="tl-stop">
+      <span class="tl-time">5:00 AM</span>
+      <span class="tl-dot"></span>
+      <span class="tl-label">Arrive & Agni Theertham</span>
+    </div>
+    <div class="tl-connector"></div>
+    <div class="tl-stop">
+      <span class="tl-time">6:00 AM</span>
+      <span class="tl-dot"></span>
+      <span class="tl-label">Ramanathaswamy Temple</span>
+    </div>
+    <div class="tl-connector"></div>
+    <div class="tl-stop">
+      <span class="tl-time">9:00 AM</span>
+      <span class="tl-dot"></span>
+      <span class="tl-label">Panchamukha Hanuman</span>
+    </div>
+    <div class="tl-connector"></div>
+    <div class="tl-stop">
+      <span class="tl-time">10:00 AM</span>
+      <span class="tl-dot"></span>
+      <span class="tl-label">Adam's Bridge View</span>
+    </div>
+    <div class="tl-connector"></div>
+    <div class="tl-stop">
+      <span class="tl-time">11:00 AM</span>
+      <span class="tl-dot"></span>
+      <span class="tl-label">Dhanushkodi Jeep Safari</span>
+    </div>
+    <div class="tl-connector"></div>
+    <div class="tl-stop">
+      <span class="tl-time">1:00 PM</span>
+      <span class="tl-dot"></span>
+      <span class="tl-label">Lunch at Sea</span>
+    </div>
+    <div class="tl-connector"></div>
+    <div class="tl-stop">
+      <span class="tl-time">3:00 PM</span>
+      <span class="tl-dot"></span>
+      <span class="tl-label">Kothandaramaswamy</span>
+    </div>
+    <div class="tl-connector"></div>
+    <div class="tl-stop">
+      <span class="tl-time">5:00 PM</span>
+      <span class="tl-dot"></span>
+      <span class="tl-label">Pamban Sunset</span>
+    </div>
+    <div class="tl-connector"></div>
+    <div class="tl-stop">
+      <span class="tl-time">7:00 PM</span>
+      <span class="tl-dot"></span>
+      <span class="tl-label">Dinner & Depart</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAVIGATION TABS -->
+<nav class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('temples')">🛕 Temples</button>
+    <button class="tab-btn" onclick="showTab('dhanushkodi')">🏚 Dhanushkodi</button>
+    <button class="tab-btn" onclick="showTab('beaches')">🌊 Beaches</button>
+    <button class="tab-btn" onclick="showTab('local')">🧭 Local Secrets</button>
+    <button class="tab-btn" onclick="showTab('food')">🍽 Food Guide</button>
+  </div>
+</nav>
+
+<!-- ===== TEMPLES SECTION ===== -->
+<section class="section active" id="temples">
+  <div class="section-header">
+    <p class="section-eyebrow">✦ Sacred Rameshwaram ✦</p>
+    <h2 class="section-title">Temples of Legend</h2>
+    <p class="section-desc">Every corridor whispers a verse of the Ramayana — where Lord Rama himself sought the blessings of Lord Shiva before crossing to Lanka.</p>
+  </div>
+
+  <!-- Ramanathaswamy -->
+  <div class="place-card">
+    <div class="place-img-wrap">
+      <div class="place-img-placeholder" style="background: linear-gradient(135deg, #3d1a0a, #7a3010);">🛕</div>
+      <span class="place-category-ribbon">Must Visit · 4–5 hours</span>
+    </div>
+    <div class="place-body">
+      <p class="place-eyebrow">✦ Char Dham · Jyotirlinga ✦</p>
+      <h3 class="place-name">Ramanathaswamy Temple</h3>
+      <p class="place-distance">📍 East Car Street, Rameswaram 623526 · Best time: 5 AM – 8 AM or 4 PM – 8 PM</p>
+      <p class="place-desc">One of the twelve sacred Jyotirlinga shrines and a Char Dham pilgrimage site — this magnificent temple is a living architectural wonder. Lord Rama is said to have installed and worshipped the Shiva lingam here after returning victorious from Lanka to atone for the sin of killing Ravana, who was a Brahmin. The temple's corridor stretching 1,212 feet is the longest in any Hindu temple in the world, lined with 1,212 ornately carved pillars.</p>
+      <div class="place-funfact">
+        <p class="place-funfact-label">✦ Story & Fun Fact</p>
+        <p class="place-funfact-text">The presiding deity Ramanathaswamy (Shiva) was a small sand lingam made by Sita herself when Hanuman was late returning with a proper one from the Himalayas. Lord Rama honoured both lingas — Sita's sand one remains the primary deity to this day. The temple has 22 holy teerthams (wells) — tradition says bathing in all 22 washes away all sins.</p>
+      </div>
+      <div class="todo-block">
+        <p class="todo-label">✦ Things to Do</p>
+        <div class="todo-list">
+          <span class="todo-tag">🪣 Theertham bath in 22 wells</span>
+          <span class="todo-tag">🕯 Attend the morning pooja (6 AM)</span>
+          <span class="todo-tag">📸 Walk the world's longest corridor</span>
+          <span class="todo-tag">🔔 Witness the evening aarti</span>
+          <span class="todo-tag">🙏 Offer puja at the main sanctum</span>
+          <span class="todo-tag">🪙 Buy vibhuti & prasad</span>
+        </div>
+      </div>
+      <div class="place-details">
+        <span>🕐 <strong>Temple Hours:</strong> 5:00 AM – 1:00 PM & 3:00 PM – 9:00 PM daily</span>
+        <span>👗 <strong>Dress code:</strong> Men must remove shirt; traditional attire preferred</span>
+        <span>⚠️ Arrive before 6 AM to avoid peak crowd. Weekdays recommended.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panchamukha Hanuman -->
+  <div class="place-card reverse">
+    <div class="place-img-wrap">
+      <div class="place-img-placeholder" style="background: linear-gradient(135deg, #4a1010, #a02020);">🐒</div>
+      <span class="place-category-ribbon">Unique · 30 mins</span>
+    </div>
+    <div class="place-body">
+      <p class="place-eyebrow">✦ Panchamukha Hanuman ✦</p>
+      <h3 class="place-name">Panchamukha Anjaneya Temple</h3>
+      <p class="place-distance">📍 2 km from Ramanathaswamy Temple, Rameswaram · Best time: 7 AM – 9 AM</p>
+      <p class="place-desc">This striking temple is dedicated to the rare five-faced form of Lord Hanuman — Panchamukha — with faces representing Hanuman, Narasimha, Garuda, Varaha and Hayagriva. According to the Ramayana, it was here that Hanuman took this multi-faced divine form to extinguish five lamps simultaneously to save Ahiravana, who had kidnapped Rama and Lakshmana and taken them to the underworld.</p>
+      <div class="place-funfact">
+        <p class="place-funfact-label">✦ Story & Fun Fact</p>
+        <p class="place-funfact-text">This is believed to be the exact cave-temple where Hanuman defeated the demon Ahiravana. The five faces each face a different direction — East, South, West, North, and skyward — symbolising protection of the universe in all directions. You can see an ancient underground tunnel leading to the shrine.</p>
+      </div>
+      <div class="todo-block">
+        <p class="todo-label">✦ Things to Do</p>
+        <div class="todo-list">
+          <span class="todo-tag">🪔 Light a lamp at the five-faced idol</span>
+          <span class="todo-tag">🛤 Enter the cave-like ancient tunnel</span>
+          <span class="todo-tag">📿 Offer jasmine garland</span>
+          <span class="todo-tag">📸 Photography of the multi-faced idol</span>
+        </div>
+      </div>
+      <div class="place-details">
+        <span>🕐 <strong>Hours:</strong> 6:00 AM – 1:00 PM & 4:00 PM – 8:30 PM</span>
+        <span>📍 Near Dhanushkodi Road, Rameswaram — can be combined with the Dhanushkodi trip</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gandhamadhana Parvatham -->
+  <div class="place-card">
+    <div class="place-img-wrap">
+      <div class="place-img-placeholder" style="background: linear-gradient(135deg, #1a2a0a, #3a5018);">⛰️</div>
+      <span class="place-category-ribbon">Panoramic Views · 45 mins</span>
+    </div>
+    <div class="place-body">
+      <p class="place-eyebrow">✦ Highest Point of the Island ✦</p>
+      <h3 class="place-name">Gandhamadhana Parvatham</h3>
+      <p class="place-distance">📍 2.5 km from town centre, Rameswaram · Best time: 6 AM – 8 AM (sunrise views)</p>
+      <p class="place-desc">A two-storey mandapam (pavilion) on top of a small hill — the highest point on Rameshwaram Island. It is here that Lord Rama is believed to have surveyed the entire stretch of sea before building his bridge (Adam's Bridge / Rama Setu) to Lanka. The sanctum enshrines the footprints of Lord Rama — Ramapada — as the central object of devotion.</p>
+      <div class="place-funfact">
+        <p class="place-funfact-label">✦ Story & Fun Fact</p>
+        <p class="place-funfact-text">The hillock itself is considered a piece of the Sanjeevani-bearing Gandhamadana hill that Hanuman carried from the Himalayas. The footprint (Ramapada) imprinted here is considered the sacred point from which Rama planned the entire Lanka campaign. On a clear morning you can see Adam's Bridge from the top.</p>
+      </div>
+      <div class="todo-block">
+        <p class="todo-label">✦ Things to Do</p>
+        <div class="todo-list">
+          <span class="todo-tag">🌅 Sunrise panorama of the island</span>
+          <span class="todo-tag">🙏 Pray at the Ramapada (Rama's footprint)</span>
+          <span class="todo-tag">📸 Adam's Bridge distant view</span>
+          <span class="todo-tag">🌬 Cool hilltop breeze — best morning spot</span>
+        </div>
+      </div>
+      <div class="place-details">
+        <span>🕐 <strong>Hours:</strong> 6:00 AM – 12:00 PM & 4:00 PM – 8:00 PM</span>
+        <span>💰 Free entry · Steps climb required (~50 steps)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ariyaman Sethu / Adam's Bridge Viewpoint -->
+  <div class="place-card reverse">
+    <div class="place-img-wrap">
+      <div class="place-img-placeholder" style="background: linear-gradient(135deg, #0a1a2e, #0d3050);">🌉</div>
+      <span class="place-category-ribbon">Adam's Bridge · 30 mins</span>
+    </div>
+    <div class="place-body">
+      <p class="place-eyebrow">✦ Rama Setu — Adam's Bridge ✦</p>
+      <h3 class="place-name">Arichal Munai (Land's End Viewpoint)</h3>
+      <p class="place-distance">📍 Tip of Rameswaram Island, near Dhanushkodi Road · Best time: 7 AM – 10 AM</p>
+      <p class="place-desc">This is the northernmost tip of Rameswaram Island, from where you can gaze at the chain of limestone shoals and sandbars that stretch 48 km across the Palk Strait toward Sri Lanka — the legendary Adam's Bridge (Rama Setu). According to the Ramayana, Nala and Neela led the Vanarasena to construct this bridge in just five days using rocks and stones that floated in the sea.</p>
+      <div class="place-funfact">
+        <p class="place-funfact-label">✦ Story & Fun Fact</p>
+        <p class="place-funfact-text">NASA satellite images of the Adam's Bridge captured in 2002 reignited global discussion about the structure's origin. Hindu legend holds that the stones floated because Lord Rama's name was inscribed on them. Geological studies suggest the bridge may be 7,000 years old — aligning with dates in ancient Indian texts.</p>
+      </div>
+      <div class="todo-block">
+        <p class="todo-label">✦ Things to Do</p>
+        <div class="todo-list">
+          <span class="todo-tag">🔭 Binoculars for the bridge view</span>
+          <span class="todo-tag">📸 Iconic sunrise / morning photography</span>
+          <span class="todo-tag">🌊 Wade into the shallow turquoise waters</span>
+          <span class="todo-tag">🐚 Collect sea shells along the shore</span>
+        </div>
+      </div>
+      <div class="place-details">
+        <span>📍 Accessible via Dhanushkodi Road — combine with Dhanushkodi ghost town visit</span>
+        <span>⚠️ Swimming is not permitted — strong cross-currents</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kothandaramaswamy -->
+  <div class="place-card">
+    <div class="place-img-wrap">
+      <div class="place-img-placeholder" style="background: linear-gradient(135deg, #2a1060, #4a2090);">🏯</div>
+      <span class="place-category-ribbon">Ancient · 30 mins</span>
+    </div>
+    <div class="place-body">
+      <p class="place-eyebrow">✦ Survivor of the 1964 Cyclone ✦</p>
+      <h3 class="place-name">Kothandaramaswamy Temple</h3>
+      <p class="place-distance">📍 Dhanushkodi Road, 15 km from Rameswaram town · Best time: 8 AM – 11 AM</p>
+      <p class="place-desc">The only surviving structure from the original Dhanushkodi township that was wiped out by the devastating 1964 cyclone. Dedicated to Lord Rama (Kothandarama means "Rama holding a bow"), this temple sits dramatically at the edge of the sea, where the Bay of Bengal meets the Indian Ocean. It is here that Vibhishana (Ravana's brother) surrendered to Rama and was crowned King of Lanka.</p>
+      <div class="place-funfact">
+        <p class="place-funfact-label">✦ Story & Fun Fact</p>
+        <p class="place-funfact-text">The 1964 super-cyclone killed over 1,800 people and completely destroyed Dhanushkodi town in hours — yet this ancient temple stood. Locals believe it was a divine miracle. The original Pamban-to-Dhanushkodi train was washed away by the same cyclone — 115 passengers perished — leading to the permanent closure of the line.</p>
+      </div>
+      <div class="todo-block">
+        <p class="todo-label">✦ Things to Do</p>
+        <div class="todo-list">
+          <span class="todo-tag">🙏 Pray at the Vibhishana surrender spot</span>
+          <span class="todo-tag">📸 Sea-front temple photography</span>
+          <span class="todo-tag">🌊 Stand at the sea-meeting point nearby</span>
+          <span class="todo-tag">🏚 View the ruined ghost town ruins</span>
+        </div>
+      </div>
+      <div class="place-details">
+        <span>🕐 <strong>Hours:</strong> 6:00 AM – 1:00 PM & 3:00 PM – 7:00 PM</span>
+        <span>💰 Free entry · Reached by jeep from Dhanushkodi</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Agni Theertham -->
+  <div class="place-card reverse">
+    <div class="place-img-wrap">
+      <div class="place-img-placeholder" style="background: linear-gradient(135deg, #0a1520, #0d2535);">🌊</div>
+      <span class="place-category-ribbon">Sacred Sea · 45 mins</span>
+    </div>
+    <div class="place-body">
+      <p class="place-eyebrow">✦ First Sacred Step in Rameshwaram ✦</p>
+      <h3 class="place-name">Agni Theertham</h3>
+      <p class="place-distance">📍 East Car Street Beach, at the temple's east entrance · Best time: 5 AM – 7 AM</p>
+      <p class="place-desc">The first and most important theertham in Rameshwaram — a sacred sea-bathing point directly in front of the Ramanathaswamy Temple's eastern gopuram. Pilgrims traditionally begin their visit here by bathing in the sea before entering the temple. The name "Agni Theertham" is derived from the Agni — the fire god — who is said to have appeared before Rama here to confirm his innocence and Sita's purity.</p>
+      <div class="place-funfact">
+        <p class="place-funfact-label">✦ Story & Fun Fact</p>
+        <p class="place-funfact-text">This is where Sita's Agni Pariksha (trial by fire) took place. Agni appeared and delivered Sita back to Rama unscathed, certifying her purity. The beach at dawn is extraordinarily serene — a glowing line of pilgrims, saffron robes in the surf, the sound of temple bells drifting across the water. It is one of the most moving sights in all of Tamil Nadu.</p>
+      </div>
+      <div class="todo-block">
+        <p class="todo-label">✦ Things to Do</p>
+        <div class="todo-list">
+          <span class="todo-tag">🏊 Sacred sea bath at dawn</span>
+          <span class="todo-tag">🌅 Best sunrise spot in Rameshwaram</span>
+          <span class="todo-tag">📿 Perform tharpanam rites</span>
+          <span class="todo-tag">📸 Golden hour photography</span>
+          <span class="todo-tag">🪔 Watch fishermen's morning routines</span>
+        </div>
+      </div>
+      <div class="place-details">
+        <span>🕐 Open 24 hours — best experienced between 4:30 AM and 6:30 AM</span>
+        <span>👗 Change rooms available on the beach (small fee)</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== DHANUSHKODI SECTION ===== -->
+<section class="section" id="dhanushkodi">
+  <div class="section-header">
+    <p class="section-eyebrow">✦ India's Ghost Town ✦</p>
+    <h2 class="section-title">Dhanushkodi</h2>
+    <p class="section-desc">A town swallowed by the sea in 1964 — ruins that speak of a lost world at the very edge of India.</p>
+  </div>
+
+  <div class="dhanus-intro">
+    <div style="display:flex; gap:1.5rem; align-items:flex-start; margin-bottom:1.5rem;">
+      <span style="font-size:3rem; line-height:1;">🏚</span>
+      <div>
+        <h3 class="dhanus-intro-title">The Town That Was Erased</h3>
+        <p class="dhanus-intro-text">On 22 December 1964, a massive Category 5 cyclone struck Dhanushkodi with winds exceeding 280 km/h. The entire township — church, post office, railway station, school, hospital — was swallowed by a 6-metre storm surge within two hours. Over 1,800 people perished. The Indian government declared it unfit for habitation. Today, the ruined skeleton of a town lies half-buried in sand and sea — eerie, beautiful, and profoundly moving. The road to Dhanushkodi is itself a spectacle: 18 km of narrow sandy track with the Bay of Bengal on one side and the Indian Ocean on the other.</p>
+      </div>
+    </div>
+    <div class="game-meta-row" style="border-color: rgba(100,180,220,0.15);">
+      <div class="game-meta-item">
+        <span class="game-meta-label">Distance from Rameswaram</span>
+        <span class="game-meta-value">18 km · 45 min by jeep</span>
+      </div>
+      <div class="game-meta-item">
+        <span class="game-meta-label">How to get there</span>
+        <span class="game-meta-value">Shared / private jeeps from Rameswaram bus stand</span>
+      </div>
+      <div class="game-meta-item">
+        <span class="game-meta-label">Jeep fare</span>
+        <span class="game-meta-value">₹200–400 shared · ₹600–1000 private</span>
+      </div>
+      <div class="game-meta-item">
+        <span class="game-meta-label">Best Time</span>
+        <span class="game-meta-value">Early morning (before 10 AM) — before the heat</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Key sites in Dhanushkodi -->
+  <div class="sub-header">
+    <span class="sub-header-line rev"></span>
+    <span class="sub-header-text">🏚 Sites to See in Dhanushkodi</span>
+    <span class="sub-header-line"></span>
+  </div>
+
+  <div class="game-card">
+    <div class="game-card-header">
+      <div class="game-icon">⛪</div>
+      <div>
+        <h3 class="game-card-title">The Ruins of Dhanushkodi Town</h3>
+        <p class="game-card-sub">Ghost Town · End of India · Where Two Seas Meet</p>
+      </div>
+    </div>
+    <p style="color: rgba(250,240,220,0.65); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem;">
+      Walk among the skeletal remains of a once-thriving town — the broken walls of St. Anthony's Church, the rusted railway station platform, the crumbled post office, and the overgrown remnants of what was once a major ferry point to Ceylon. The sea has encroached on much of the town; you'll see ruined walls literally in the shallow water. The desolation is haunting but mesmerising.
+    </p>
+    <div class="games-list">
+      <div class="game-item">
+        <div class="game-item-name">⛪ St. Anthony's Church Ruins</div>
+        <div class="game-item-price">Most photographed ruin — arched walls in sea water</div>
+      </div>
+      <div class="game-item">
+        <div class="game-item-name">🚂 Dhanushkodi Railway Station</div>
+        <div class="game-item-price">India's only fully destroyed railway station — platform still visible</div>
+      </div>
+      <div class="game-item">
+        <div class="game-item-name">📬 Old Post Office Ruins</div>
+        <div class="game-item-price">Colonial-era remnants in the sand</div>
+      </div>
+      <div class="game-item">
+        <div class="game-item-name">🏫 School & Hospital Walls</div>
+        <div class="game-item-price">Only partial walls remain — eerie and silent</div>
+      </div>
+      <div class="game-item">
+        <div class="game-item-name">🌊 Land's End — Tip of India</div>
+        <div class="game-item-price">Stand where the Bay of Bengal meets the Indian Ocean</div>
+      </div>
+      <div class="game-item">
+        <div class="game-item-name">🎣 Fishermen's Village</div>
+        <div class="game-item-price">A tiny surviving community still lives here — fascinating to observe</div>
+      </div>
+      <div class="game-item">
+        <div class="game-item-name">🐚 Sri Lanka on the Horizon</div>
+        <div class="game-item-price">On clear days, the Sri Lankan coast is visible (~18 km away)</div>
+      </div>
+      <div class="game-item">
+        <div class="game-item-name">📸 Sunset Photography</div>
+        <div class="game-item-price">The ruined church against the evening sky — iconic shot</div>
+      </div>
+    </div>
+    <div class="game-meta-row">
+      <div class="game-meta-item">
+        <span class="game-meta-label">Entry</span>
+        <span class="game-meta-value">Free (jeep fare applies)</span>
+      </div>
+      <div class="game-meta-item">
+        <span class="game-meta-label">Tip</span>
+        <span class="game-meta-value">Wear shoes — sharp rocks and shells on ground</span>
+      </div>
+      <div class="game-meta-item">
+        <span class="game-meta-label">Must carry</span>
+        <span class="game-meta-value">Water, sunscreen, hat — virtually no shade</span>
+      </div>
+      <div class="game-meta-item">
+        <span class="game-meta-label">Photography</span>
+        <span class="game-meta-value">Golden hour (6–8 AM) is extraordinary</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-card" style="border-color: rgba(100,200,180,0.3);">
+    <div class="game-card-header">
+      <div class="game-icon">🛤</div>
+      <div>
+        <h3 class="game-card-title" style="color: #a8ddd0;">The Dhanushkodi Road — The Drive Itself</h3>
+        <p class="game-card-sub">18 km of narrow sandy spit · Palk Strait on left · Indian Ocean on right</p>
+      </div>
+    </div>
+    <p style="color: rgba(250,240,220,0.65); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem;">
+      The journey to Dhanushkodi is unlike any other road in India. The jeep track runs along an impossibly narrow strip of land — barely 200 metres wide at some points — with turquoise water visible on both sides simultaneously. The contrast of the deep blue Indian Ocean on one side and the calmer green Palk Strait on the other, with the white sand ribbon between them, is a jaw-dropping natural spectacle.
+    </p>
+    <div class="game-meta-row" style="border-color: rgba(100,200,180,0.15);">
+      <div class="game-meta-item">
+        <span class="game-meta-label">Road Type</span>
+        <span class="game-meta-value">Sandy jeep track — no private cars permitted</span>
+      </div>
+      <div class="game-meta-item">
+        <span class="game-meta-label">Duration of Drive</span>
+        <span class="game-meta-value">~45 min each way</span>
+      </div>
+      <div class="game-meta-item">
+        <span class="game-meta-label">Local Tip</span>
+        <span class="game-meta-value">Sit on the right side of the jeep for best ocean views</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== BEACHES SECTION ===== -->
+<section class="section" id="beaches">
+  <div class="section-header">
+    <p class="section-eyebrow">✦ Where Two Oceans Meet ✦</p>
+    <h2 class="section-title">Beaches of Rameshwaram</h2>
+    <p class="section-desc">Not just sand and sea — each shoreline here carries a divine story and a different shade of blue.</p>
+  </div>
+
+  <!-- Agni Theertham Beach -->
+  <div class="beach-card">
+    <div class="beach-img-wrap">
+      <div class="beach-img-placeholder">🌅</div>
+      <span class="beach-ribbon">Sacred Sunrise Beach</span>
+    </div>
+    <div class="beach-body">
+      <p class="beach-eyebrow">✦ Most Sacred Shore ✦</p>
+      <h3 class="beach-name">Agni Theertham Beach</h3>
+      <p class="beach-dist">📍 East Car Street, directly facing the temple's east gopuram</p>
+      <p class="beach-desc">The most sacred beach in Rameshwaram — a pilgrimage bathing point that has been in use for over a thousand years. The eastern shore of the island faces a spectacular open sea. At dawn, pilgrims in white and saffron wade into the sea with folded hands as priests chant — a scene of profound beauty and religious devotion. The water is calm in the early hours.</p>
+      <div class="beach-tip">
+        <p class="beach-tip-label">✦ Best Experience</p>
+        <p class="beach-tip-text">Arrive before 5:30 AM to witness the pre-dawn dip scene as the temple bell rings for the morning pooja. The combination of the illuminated gopuram reflecting on the wet sand and the horizon turning orange is an image that stays with you forever.</p>
+      </div>
+      <div class="beach-details">
+        <span>⏰ Best time: 5:00 AM – 7:00 AM</span>
+        <span>🏊 Swimming is permitted · calm waters at dawn</span>
+        <span>🚿 Change rooms and showers available on the beach</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dhanushkodi Beach -->
+  <div class="beach-card reverse">
+    <div class="beach-img-wrap">
+      <div class="beach-img-placeholder">🏖</div>
+      <span class="beach-ribbon">Where Two Seas Touch</span>
+    </div>
+    <div class="beach-body">
+      <p class="beach-eyebrow">✦ Land's End · Tip of India ✦</p>
+      <h3 class="beach-name">Dhanushkodi Beach</h3>
+      <p class="beach-dist">📍 Dhanushkodi, 18 km from Rameswaram town</p>
+      <p class="beach-desc">Arguably one of the most dramatic beaches in India — the tip where the Bay of Bengal (left) meets the Indian Ocean (right) with a visibly distinct colour difference. The sand here is fine, white and almost completely deserted except for fellow travellers who've made the jeep journey. The water is shallow enough to wade into for 50 metres and the colour shifts from turquoise to deep blue.</p>
+      <div class="beach-tip">
+        <p class="beach-tip-label">✦ Best Experience</p>
+        <p class="beach-tip-text">Stand at the very tip and stretch your arms out — the two different seas meet at your feet. The distinct colour difference between the two bodies of water is clearly visible. Come before 9 AM before tour groups arrive. The ruined church in the water backdrop makes for a one-of-a-kind photograph.</p>
+      </div>
+      <div class="beach-details">
+        <span>⏰ Best time: 6:00 AM – 9:00 AM</span>
+        <span>⚠️ No swimming — strong and unpredictable currents</span>
+        <span>🐚 Excellent shelling — rare conch species found here</span>
+        <span>🌡 Extremely hot by 11 AM — visit early</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pamban Bridge / Sunset Beach -->
+  <div class="beach-card">
+    <div class="beach-img-wrap">
+      <div class="beach-img-placeholder">🌉</div>
+      <span class="beach-ribbon">Sunset · Pamban Bridge</span>
+    </div>
+    <div class="beach-body">
+      <p class="beach-eyebrow">✦ Most Photogenic Spot ✦</p>
+      <h3 class="beach-name">Pamban Bridge Beach</h3>
+      <p class="beach-dist">📍 Below the Pamban Road Bridge, Rameswaram Island entry</p>
+      <p class="beach-desc">The view from this shoreline looking up at the iconic Pamban cantilever bridge spanning across the open sea is one of the most photographed sights in Tamil Nadu. At sunset, the bridge silhouette against a flaming sky with the sea stretching beneath is breathtaking. You can sit on the rocks below as the waves crash. Watch for the rare bridge-opening event when the drawbridge section rises to let ships through.</p>
+      <div class="beach-tip">
+        <p class="beach-tip-label">✦ Best Experience</p>
+        <p class="beach-tip-text">Arrive 30 minutes before sunset. The light turns the entire bridge and sea orange-gold. The new Pamban Rail Bridge II under construction nearby also makes for an interesting industrial-meets-nature image. Locals say bridge openings happen a few times a week — if you see the gates come down, stop and watch.</p>
+      </div>
+      <div class="beach-details">
+        <span>⏰ Best time: 5:30 PM – 6:30 PM (sunset)</span>
+        <span>📍 Accessible from the main Mandapam-Rameswaram road</span>
+        <span>🚂 Also visible from the train — book a window seat crossing over!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Villoondi Theertham -->
+  <div class="beach-card reverse">
+    <div class="beach-img-wrap">
+      <div class="beach-img-placeholder">🏹</div>
+      <span class="beach-ribbon">Hidden Sacred Beach</span>
+    </div>
+    <div class="beach-body">
+      <p class="beach-eyebrow">✦ Rama's Arrow — Sacred Spring ✦</p>
+      <h3 class="beach-name">Villoondi Theertham</h3>
+      <p class="beach-dist">📍 Northern coast of Rameswaram Island, 7 km from town</p>
+      <p class="beach-desc">A hidden sacred beach on the northern tip of Rameswaram — distinctly quieter and less visited than the eastern beaches. Its name means "entered arrow" — legend holds that Sita was thirsty here and Rama shot an arrow into the ground, causing fresh water to spring from the sand even though the sea is immediately beside it. A small freshwater spring (or pool, seasonally) still exists near the beach, considered sacred.</p>
+      <div class="beach-tip">
+        <p class="beach-tip-label">✦ Best Experience</p>
+        <p class="beach-tip-text">Come here to escape the main temple crowds. The beach is wide, clean and relatively empty. The northern shore catches a different light and the low dunes behind the beach make for an otherworldly landscape. A perfect spot for a quiet picnic or to just sit and listen to the sea.</p>
+      </div>
+      <div class="beach-details">
+        <span>⏰ Best time: 7:00 AM – 10:00 AM</span>
+        <span>🚗 Hire an auto or bike from town — 20 min ride</span>
+        <span>🙏 Small sacred tank beside the beach — remove footwear</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== LOCAL SECRETS SECTION ===== -->
+<section class="section" id="local">
+  <div class="section-header">
+    <p class="section-eyebrow">✦ Off the Tourist Trail ✦</p>
+    <h2 class="section-title">Hidden Local Experiences</h2>
+    <p class="section-desc">What the guidebooks don't tell you — the small rituals, forgotten corners, and lived-in moments that make Rameshwaram unforgettable.</p>
+  </div>
+
+  <div class="game-card">
+    <div class="game-card-header">
+      <div class="game-icon">🌅</div>
+      <div>
+        <h3 class="game-card-title">The Pre-Dawn Theertham Circuit</h3>
+        <p class="game-card-sub">5 AM · With a Local Priest Guide · ₹200–400 tip customary</p>
+      </div>
+    </div>
+    <p style="color: rgba(250,240,220,0.65); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem;">
+      Hire a local priest-guide at the Ramanathaswamy Temple for the early morning theertham circuit — bathing in all 22 sacred wells inside the temple. Each well has a different mineral composition and slightly different colour and feel of water. Locals say each one cures a different ailment. The experience of moving through the dimly lit ancient corridors before sunrise, bucket in hand, with chanting echoing off the stone columns, is deeply meditative and unlike anything else.
+    </p>
+    <div class="game-meta-row">
+      <div class="game-meta-item">
+        <span class="game-meta-label">Start Time</span>
+        <span class="game-meta-value">4:30–5:00 AM (temple opens)</span>
+      </div>
+      <div class="game-meta-item">
+        <span class="game-meta-label">Duration</span>
+        <span class="game-meta-value">1.5–2 hours for full circuit</span>
+      </div>
+      <div class="game-meta-item">
+        <span class="game-meta-label">Tip</span>
+        <span class="game-meta-value">Priests near the gate offer guided theertham tours</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-card">
+    <div class="game-card-header">
+      <div class="game-icon">🐟</div>
+      <div>
+        <h3 class="game-card-title">Morning Fish Market at the Harbour</h3>
+        <p class="game-card-sub">5:30 AM – 8:00 AM · Near the Fishing Harbour · Free to enter</p>
+      </div>
+    </div>
+    <p style="color: rgba(250,240,220,0.65); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem;">
+      Walk to Rameswaram's fishing harbour as the boats return at dawn. The fish market here is a sensory overload — mountains of freshly caught Seer fish, Prawn, Crab, Squid, Red Snapper, and varieties you won't find anywhere inland. Watch auction-style bidding between traders, fisherwomen sorting the catch by hand at lightning speed, and the entire choreography of a community built entirely around the sea. A totally authentic slice of coastal Tamil Nadu life.
+    </p>
+    <div class="games-list">
+      <div class="game-item">
+        <div class="game-item-name">🦀 Live Crab Auction</div>
+        <div class="game-item-price">Bidding at dawn — fascinating to watch</div>
+      </div>
+      <div class="game-item">
+        <div class="game-item-name">🎣 Return of the Boats</div>
+        <div class="game-item-price">Wooden boats unloading overnight catch</div>
+      </div>
+      <div class="game-item">
+        <div class="game-item-name">🐠 Rare Deep-Sea Fish</div>
+        <div class="game-item-price">Species rarely seen in city markets</div>
+      </div>
+      <div class="game-item">
+        <div class="game-item-name">👩 Fisherwomen Community</div>
+        <div class="game-item-price">Incredibly skilled and fast — watch sorting and packing</div>
+      </div>
+    </div>
+    <div class="game-meta-row">
+      <div class="game-meta-item">
+        <span class="game-meta-label">Location</span>
+        <span class="game-meta-value">Rameswaram Fishing Harbour, near Pamban</span>
+      </div>
+      <div class="game-meta-item">
+        <span class="game-meta-label">Entry</span>
+        <span class="game-meta-value">Free · photography welcome (ask first)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-card">
+    <div class="game-card-header">
+      <div class="game-icon">🪔</div>
+      <div>
+        <h3 class="game-card-title">Evening Lamp-Lighting at the Car Streets</h3>
+        <p class="game-card-sub">6:30 PM · Temple Surroundings · East, West, North & South Car Streets</p>
+      </div>
+    </div>
+    <p style="color: rgba(250,240,220,0.65); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem;">
+      As evening falls, the four Car Streets surrounding the Ramanathaswamy Temple transform into a magical corridor. Small oil lamps (kuthu vilakku) are lit on the doorsteps of every shop and home; vendors sell jasmine, marigold and temple flowers; the smell of camphor fills the air. Walk all four Car Streets slowly at around 7 PM — it's a sensory and spiritual experience without entering the temple at all.
+    </p>
+    <div class="game-meta-row">
+      <div class="game-meta-item">
+        <span class="game-meta-label">Best Time</span>
+        <span class="game-meta-value">6:30–8:00 PM</span>
+      </div>
+      <div class="game-meta-item">
+        <span class="game-meta-label">What to buy</span>
+        <span class="game-meta-value">Conch shells, rudraksha, vibhuti, temple flowers</span>
+      </div>
+      <div class="game-meta-item">
+        <span class="game-meta-label">Tip</span>
+        <span class="game-meta-value">Bargain for conch shells — prices halve if you walk away once</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-card">
+    <div class="game-card-header">
+      <div class="game-icon">🚲</div>
+      <div>
+        <h3 class="game-card-title">Cycling Around the Island</h3>
+        <p class="game-card-sub">Rent from the bus stand area · ₹50–80 per hour</p>
+      </div>
+    </div>
+    <p style="color: rgba(250,240,220,0.65); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem;">
+      The entire Rameswaram island is flat — making it perfect for cycling. Rent a bicycle near the bus stand and take the coastal road clockwise around the island. You'll pass through quiet fishing villages, deserted stretches of beach that tour buses never stop at, small shrines built into ancient trees, and stretches where you can see both the sea and the island's brackish lagoons simultaneously. Almost nobody does this — it's one of the most underrated experiences on the island.
+    </p>
+    <div class="game-meta-row">
+      <div class="game-meta-item">
+        <span class="game-meta-label">Route</span>
+        <span class="game-meta-value">Full island circuit ~25 km · 3–4 hours leisurely</span>
+      </div>
+      <div class="game-meta-item">
+        <span class="game-meta-label">Rental</span>
+        <span class="game-meta-value">Near bus stand · ₹50–80/hr or ₹200/day</span>
+      </div>
+      <div class="game-meta-item">
+        <span class="game-meta-label">Best Time</span>
+        <span class="game-meta-value">6–9 AM (before heat) or 4–6 PM (golden hour)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-card" style="border-color: rgba(100,200,180,0.3);">
+    <div class="game-card-header">
+      <div class="game-icon">🐚</div>
+      <div>
+        <h3 class="game-card-title" style="color:#a8ddd0;">Conch Shell & Pearl Diving Village</h3>
+        <p class="game-card-sub">Near Tondi Road · Fishermen's Quarter</p>
+      </div>
+    </div>
+    <p style="color: rgba(250,240,220,0.65); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem;">
+      Rameswaram has been famous for conch shell (Shankha) fishing for centuries — these shells are used in Hindu temples across India as sacred instruments. Walk into the fishermen's quarter near the harbour and you'll find families sorting, cleaning and carving conch shells by hand on their doorsteps. The shankha workshops sell hand-cut shells directly at a fraction of the temple street price. You can also find natural pearls and sea glass here if you ask around.
+    </p>
+    <div class="game-meta-row" style="border-color: rgba(100,200,180,0.15);">
+      <div class="game-meta-item">
+        <span class="game-meta-label">What to buy</span>
+        <span class="game-meta-value">Raw conch, carved shankha, sea glass, pearls</span>
+      </div>
+      <div class="game-meta-item">
+        <span class="game-meta-label">Price</span>
+        <span class="game-meta-value">30–50% cheaper than Car Street shops</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== FOOD SECTION ===== -->
+<section class="section" id="food">
+  <div class="section-header">
+    <p class="section-eyebrow">✦ Tastes of the Sacred Island ✦</p>
+    <h2 class="section-title">What to Eat in Rameshwaram</h2>
+    <p class="section-desc">A pilgrimage town's food is as much soul as sustenance — from temple prasad to freshly caught Seer fish cooked at the shore.</p>
+  </div>
+
+  <!-- VEG -->
+  <div class="sub-header">
+    <span class="sub-header-line rev"></span>
+    <span class="sub-header-text">🌿 Vegetarian & Prasad Meals</span>
+    <span class="sub-header-line"></span>
+  </div>
+  <div class="cards-grid">
+
+    <div class="card">
+      <span class="card-badge">Temple Prasad</span>
+      <div class="card-img-placeholder" style="background: linear-gradient(135deg,#3d2a0a,#7a5010)">🛕</div>
+      <div class="card-body">
+        <h3 class="card-name">Ramanathaswamy Temple Annadhanam</h3>
+        <div class="card-meta"><span class="card-tag">Free</span><span class="card-tag">Sacred Meal</span></div>
+        <div class="cuisine-pills"><span class="pill">Temple Prasad</span><span class="pill">Free Meal</span></div>
+        <p class="card-desc">The Ramanathaswamy Temple runs a daily free annadhanam (community meal) — a simple but divinely flavoured rice and sambar served on banana leaf. Thousands of pilgrims eat here every day. It is offered after the noon pooja and considered extremely auspicious. No questions asked, no charge, no reservation needed — simply join the queue.</p>
+        <div class="dishes-block"><p class="dishes-label">✦ What You'll Be Served</p><div class="dishes-list">
+          <span class="dish-tag">🍚 Rice & Sambar</span><span class="dish-tag">🥗 Kootu</span><span class="dish-tag">🫙 Pickle</span><span class="dish-tag">🍚 Payasam (special days)</span>
+        </div></div>
+        <div class="card-review">"Eating temple prasad after the theertham bath is what the pilgrimage is truly about. Simple food that feels extraordinary."</div>
+        <div class="card-info">
+          <div class="card-info-row"><span>📍</span><span>Inside Ramanathaswamy Temple complex</span></div>
+          <div class="card-info-row"><span>🕐</span><span>12:30 PM – 1:30 PM (after noon pooja)</span></div>
+          <div class="card-info-row"><span>💰</span><span class="price-range">Completely free · Donation box available</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-badge">Pure Veg</span>
+      <div class="card-img-placeholder" style="background: linear-gradient(135deg,#e8f5e9,#a5d6a7)">🌸</div>
+      <div class="card-body">
+        <h3 class="card-name">Ashok Bhavan / Guru Mess</h3>
+        <div class="card-meta"><span class="stars">★★★★☆</span><span class="card-tag">Pure Veg</span><span class="card-tag">Pilgrims' Favourite</span></div>
+        <div class="cuisine-pills"><span class="pill">Tamil Meals</span><span class="pill">Tiffin</span><span class="pill">Filter Coffee</span></div>
+        <p class="card-desc">The reliable old-school pure-veg mess halls around the Car Streets that have been feeding pilgrims for decades. Look for the ones with the longest queue — that's always the best indicator. Full banana-leaf meals are served at lunch; idli-vada-pongal sets from 6 AM. The sambar here has a coastal spice profile distinct from mainland Tamil Nadu — nuttier, with dried coconut.</p>
+        <div class="dishes-block"><p class="dishes-label">✦ Must Order</p><div class="dishes-list">
+          <span class="dish-tag">🍚 Full Meals (Banana Leaf)</span><span class="dish-tag">🫓 Pongal & Chutney</span><span class="dish-tag">🍩 Vada Sambar</span><span class="dish-tag">☕ Degree Coffee</span><span class="dish-tag">🌶 Thenga Chutney</span>
+        </div></div>
+        <div class="card-review">"The coconut sambar and the morning pongal at the mess near the temple are things you'll dream about."</div>
+        <div class="card-info">
+          <div class="card-info-row"><span>📍</span><span>West Car Street & South Car Street, Rameswaram</span></div>
+          <div class="card-info-row"><span>🕐</span><span>6:00 AM – 9:00 PM</span></div>
+          <div class="card-info-row"><span>💰</span><span class="price-range">₹60 – ₹200 per person</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-badge">Street Food</span>
+      <div class="card-img-placeholder" style="background: linear-gradient(135deg,#fff8e1,#ffe082)">🥥</div>
+      <div class="card-body">
+        <h3 class="card-name">Street Stalls — Tender Coconut & Sundal</h3>
+        <div class="card-meta"><span class="card-tag">Street Food</span><span class="card-tag">Vegan</span></div>
+        <div class="cuisine-pills"><span class="pill">Coconut Water</span><span class="pill">Sundal</span><span class="pill">Snacks</span></div>
+        <p class="card-desc">The streets around the temple are lined with vendors selling icy cold tender coconuts (elaneer) — the most refreshing thing you can drink in the coastal heat. Pair with a cup of hot sundal — boiled chickpeas or black-eyed peas tossed with grated coconut, mustard, dried chilli and curry leaf — a sacred snack that is also prasad offered at temples.</p>
+        <div class="dishes-block"><p class="dishes-label">✦ Must Try</p><div class="dishes-list">
+          <span class="dish-tag">🥥 Tender Coconut (₹30–50)</span><span class="dish-tag">🫘 Chickpea Sundal</span><span class="dish-tag">🌽 Boiled Corn</span><span class="dish-tag">🍑 Cut Fruit with Masala</span><span class="dish-tag">☕ Chai with Jiggery</span>
+        </div></div>
+        <div class="card-review">"The sundal at the temple street is so simple but so good — coconut and chilli and something sacred about the air."</div>
+        <div class="card-info">
+          <div class="card-info-row"><span>📍</span><span>All four Car Streets & beach entrance vendors</span></div>
+          <div class="card-info-row"><span>💰</span><span class="price-range">₹20 – ₹60 per item</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- NON-VEG -->
+  <div class="sub-header">
+    <span class="sub-header-line rev"></span>
+    <span class="sub-header-text">🐟 Coastal Seafood — Non-Vegetarian</span>
+    <span class="sub-header-line"></span>
+  </div>
+  <div class="cards-grid">
+
+    <div class="card">
+      <span class="card-badge">🔥 Top Rated</span>
+      <div class="card-img-placeholder" style="background: linear-gradient(135deg,#01579b,#0288d1)">🐟</div>
+      <div class="card-body">
+        <h3 class="card-name">Hotel Vasantha Bhavan (Non-Veg Branch)</h3>
+        <div class="card-meta"><span class="stars">★★★★★</span><span class="card-tag">Seafood</span><span class="card-tag">Most Popular</span></div>
+        <div class="cuisine-pills"><span class="pill">Seafood</span><span class="pill">Fish Fry</span><span class="pill">Crab Curry</span></div>
+        <p class="card-desc">The most recommended restaurant for fresh seafood in Rameswaram town — known for sourcing fish caught the same morning from local fishermen. The Vanjaram (Seer fish) fry here is legendary — thick steaks coated in a red masala paste and pan-fried to a perfect crust. Order the prawn biryani at least half an hour in advance as it's made fresh.</p>
+        <div class="dishes-block"><p class="dishes-label">✦ Must Order</p><div class="dishes-list">
+          <span class="dish-tag">🐠 Vanjaram Fry (Seer Fish)</span><span class="dish-tag">🦀 Nandu Masala (Crab)</span><span class="dish-tag">🦐 Prawn Biryani</span><span class="dish-tag">🐙 Squid Pepper Fry</span><span class="dish-tag">🍳 Fish Egg Masala</span><span class="dish-tag">🍚 Fish Kuzhambu Rice</span>
+        </div></div>
+        <div class="card-review">"The best Vanjaram fry I've had in my life — crispy outside, flaky inside, spice perfectly calibrated. Don't leave Rameshwaram without it."</div>
+        <div class="card-info">
+          <div class="card-info-row"><span>📍</span><span>Rameswaram town centre, near bus stand</span></div>
+          <div class="card-info-row"><span>🕐</span><span>11:00 AM – 4:00 PM & 6:00 PM – 10:00 PM</span></div>
+          <div class="card-info-row"><span>💰</span><span class="price-range">₹200 – ₹500 per person</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-badge">Local Secret</span>
+      <div class="card-img-placeholder" style="background: linear-gradient(135deg,#1a3a1a,#2e6b2e)">🦀</div>
+      <div class="card-body">
+        <h3 class="card-name">Dhanushkodi Beach Shacks — Crab & Squid</h3>
+        <div class="card-meta"><span class="stars">★★★★☆</span><span class="card-tag">Beach Shack</span><span class="card-tag">Catch of the Day</span></div>
+        <div class="cuisine-pills"><span class="pill">Grilled Seafood</span><span class="pill">Beach Dining</span></div>
+        <p class="card-desc">At Dhanushkodi, a handful of tiny makeshift shacks near the fishing community serve freshly caught and grilled seafood — as local as it gets. You point to the catch from the morning's haul, the fisher-cook grills it over an open wood fire with the simplest masala, and you eat it sitting on the sand with the two seas in front of you. Absolutely no ambience — absolutely unforgettable.</p>
+        <div class="dishes-block"><p class="dishes-label">✦ What to Order</p><div class="dishes-list">
+          <span class="dish-tag">🦀 Whole Grilled Crab</span><span class="dish-tag">🐙 Squid Fry</span><span class="dish-tag">🐟 Beach Fish Fry</span><span class="dish-tag">🍳 Prawn Masala</span>
+        </div></div>
+        <div class="card-review">"Cracked a crab open sitting on the sand at Dhanushkodi — it's the most fun meal I've had in years."</div>
+        <div class="card-info">
+          <div class="card-info-row"><span>📍</span><span>Dhanushkodi fishing village, near the ruins</span></div>
+          <div class="card-info-row"><span>🕐</span><span>8:00 AM – 2:00 PM (while catch lasts)</span></div>
+          <div class="card-info-row"><span>💰</span><span class="price-range">₹150 – ₹400 (price by weight — negotiate)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-badge">Non-Veg</span>
+      <div class="card-img-placeholder" style="background: linear-gradient(135deg,#4a0d00,#a02500)">🍛</div>
+      <div class="card-body">
+        <h3 class="card-name">Hotel Sri Saravana & Similar Mess Halls</h3>
+        <div class="card-meta"><span class="stars">★★★★☆</span><span class="card-tag">Non-Veg Meals</span><span class="card-tag">Value</span></div>
+        <div class="cuisine-pills"><span class="pill">Fish Curry Rice</span><span class="pill">Chettinad</span><span class="pill">Biryani</span></div>
+        <p class="card-desc">Several small non-veg mess halls near the Rameswaram bus stand serve the most honest coastal non-veg meals — fish curry rice on banana leaf at lunch. The fish curry here uses a tamarind-coconut base with drumstick and raw mango that's distinctly coastal Ramanathapuram in style, different from anything you'd find inland. A full meal with fish fry and fish curry rice runs under ₹200.</p>
+        <div class="dishes-block"><p class="dishes-label">✦ Must Order</p><div class="dishes-list">
+          <span class="dish-tag">🍚 Fish Curry Rice (Banana Leaf)</span><span class="dish-tag">🐠 Mathi Fry (Sardine)</span><span class="dish-tag">🦐 Prawn Kuzhambu</span><span class="dish-tag">🥩 Mutton Bone Soup</span><span class="dish-tag">🍳 Egg Bhurji</span>
+        </div></div>
+        <div class="card-review">"The sardine fry and fish curry rice for ₹120 on a banana leaf — this is real Tamil Nadu coastal food."</div>
+        <div class="card-info">
+          <div class="card-info-row"><span>📍</span><span>Near Rameswaram Bus Stand & Railway Station Road</span></div>
+          <div class="card-info-row"><span>🕐</span><span>7:00 AM – 10:00 PM</span></div>
+          <div class="card-info-row"><span>💰</span><span class="price-range">₹80 – ₹250 per person</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-badge">Unique</span>
+      <div class="card-img-placeholder" style="background: linear-gradient(135deg,#012030,#024060)">🦞</div>
+      <div class="card-body">
+        <h3 class="card-name">Lobster & Specialty Seafood — Harbour Restaurants</h3>
+        <div class="card-meta"><span class="stars">★★★★★</span><span class="card-tag">Premium Seafood</span><span class="card-tag">Fresh Catch</span></div>
+        <div class="cuisine-pills"><span class="pill">Lobster</span><span class="pill">Prawns</span><span class="pill">Red Snapper</span></div>
+        <p class="card-desc">Rameswaram sits on one of India's richest fishing grounds — lobster, spiny lobster, large tiger prawns, and a variety of deep-sea fish are available fresh at the harbour restaurants. A whole grilled lobster or a kg of jumbo prawns cooked in coastal masala is an extraordinary meal at a fraction of what you'd pay in Chennai. Ask the restaurant what came in that morning and order that.</p>
+        <div class="dishes-block"><p class="dishes-label">✦ The Luxury Catches</p><div class="dishes-list">
+          <span class="dish-tag">🦞 Whole Grilled Lobster</span><span class="dish-tag">🦐 Tiger Prawn Masala</span><span class="dish-tag">🐟 Red Snapper Curry</span><span class="dish-tag">🐠 Barramundi Fry</span><span class="dish-tag">🦀 Mud Crab Pepper Fry</span>
+        </div></div>
+        <div class="card-review">"A full grilled lobster for ₹800 in Rameswaram would cost ₹3,000 in any Chennai restaurant. The freshness is incomparable."</div>
+        <div class="card-info">
+          <div class="card-info-row"><span>📍</span><span>Harbour-side restaurants, Rameswaram (ask at hotel)</span></div>
+          <div class="card-info-row"><span>💰</span><span class="price-range">₹400 – ₹1,500 per person (by weight)</span></div>
+          <div class="card-info-row"><span>⚠️</span><span>Negotiate price per kg before ordering — always ask what's fresh</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SPECIAL LOCAL EATS -->
+  <div class="sub-header">
+    <span class="sub-header-line rev"></span>
+    <span class="sub-header-text">✨ Special Local Things to Try</span>
+    <span class="sub-header-line"></span>
+  </div>
+
+  <div class="game-card">
+    <div class="game-card-header">
+      <div class="game-icon">🫙</div>
+      <div>
+        <h3 class="game-card-title">Rameswaram's Unique Edible Experiences</h3>
+        <p class="game-card-sub">Things you can only eat or drink here</p>
+      </div>
+    </div>
+    <div class="games-list">
+      <div class="game-item">
+        <div class="game-item-name">🥛 Theertham Water Prasad</div>
+        <div class="game-item-price">Sacred well water — each of the 22 wells has unique mineral taste — drink a small amount as prasad</div>
+      </div>
+      <div class="game-item">
+        <div class="game-item-name">🍚 Ven Pongal with Ghee</div>
+        <div class="game-item-price">Only at the 5 AM temple mess — the best pongal you'll ever have, eaten in the dark before dawn</div>
+      </div>
+      <div class="game-item">
+        <div class="game-item-name">🌾 Ragi Koozh</div>
+        <div class="game-item-price">Fermented ragi porridge sold near the beach — cooling, filling, and deeply local</div>
+      </div>
+      <div class="game-item">
+        <div class="game-item-name">🍤 Dry Fish (Karuvadu) Market</div>
+        <div class="game-item-price">The island's famous dry fish market — karuvadu varieties not found anywhere else; great to take home</div>
+      </div>
+      <div class="game-item">
+        <div class="game-item-name">🌿 Nannari Sherbet</div>
+        <div class="game-item-price">A cooling herbal drink made from nannari root — sold by street vendors; deeply refreshing in the heat</div>
+      </div>
+      <div class="game-item">
+        <div class="game-item-name">🍫 Panchamirtham (Temple Sweet)</div>
+        <div class="game-item-price">Banana, jaggery, ghee, honey, milk mixed — temple prasad sold near the temple gate; sublime</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p class="footer-title">Where the sacred sea meets the infinite sky</p>
+  <div class="hero-divider" style="margin: 1rem auto;">
+    <span class="hero-divider-line"></span>
+    <span class="hero-divider-diamond"></span>
+    <span class="hero-divider-line rev"></span>
+  </div>
+  <p class="footer-sub">Rameswaram · Dhanushkodi · Tamil Nadu · 623526</p>
+</footer>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.currentTarget.classList.add('active');
+    window.scrollTo({ top: document.querySelector('.tabs-wrap').offsetTop - 10, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
